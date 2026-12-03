@@ -255,6 +255,32 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
 .chipbtn.rest{opacity:.55}
 .chipbtn[aria-pressed="true"].rest{opacity:1}
 .item .t{overflow-wrap:anywhere}
+/* folds */
+.fold{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.foldhead{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 18px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;border-radius:14px}
+.foldhead:hover{background:var(--soft)}
+.foldhead .ft{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.foldhead h3{font-size:16px}
+.foldhead .fs{color:var(--mute);font-size:13.5px}
+.chev{flex:none;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .15s}
+.fold.open .chev,.navmore[aria-expanded="true"] .chev{transform:rotate(-135deg);margin:4px 6px 0 0}
+.foldbody{display:none;padding:2px 18px 18px}
+.fold.open .foldbody{display:block}
+.fold.open .foldhead{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.fold .list{margin-top:4px}
+/* rules in four lines */
+.rule4{display:flex;flex-direction:column}
+.rule4 > div{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.rule4 > div:first-child{border-top:0;padding-top:4px}
+.rule4 .n{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.1;width:26px;flex:none;color:var(--mute)}
+.rule4 .rt{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.2}
+.rule4 .rs{color:var(--mute);font-size:14px;margin-top:2px}
+/* sidebar More group */
+.tabs .navmore{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 10px);margin:16px 0 4px 10px;padding:0;background:none;border:0;cursor:pointer;text-align:left}
+.tabs .navmore:hover{color:var(--ink)}
+.tabs a.morelink{display:none}
+.tabs.moreopen a.morelink{display:flex}
+@media (max-width:860px){.tabs a.morelink{display:flex}}
 </style>
 
 </head>
@@ -262,7 +288,7 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
 <div class="shell">
   <header class="top">
     <div>
-      <div class="label">Nov 24, 2026 to Jan 31, 2027</div>
+      <div class="label">Dec 2, 2026 to Feb 28, 2027</div>
       <h1>Operating Plan</h1>
       <p class="sub" id="whereami"></p>
     </div>
@@ -279,10 +305,11 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
 
 /* ---------- dates ---------- */
 var STANDALONE=true;
-var PLAN_START=new Date(2026,10,23), WEEKS=10;      /* weeks run Monday to Sunday, first one starts Mon Nov 23 */
-var LAUNCH=new Date(2026,10,24);                    /* first working day: Tue Nov 24 */
+var PLAN_START=new Date(2026,10,30), WEEKS=13;      /* weeks run Monday to Sunday, first one starts Mon Nov 30, last one ends Sun Feb 28 */
+var LAUNCH=new Date(2026,11,2);                     /* first working day: Wed Dec 2 */
+var EPOCH='dec-2026';                               /* bump to start a fresh plan period; old counts are archived */
 var DEALER_FROM=new Date(2026,11,7);                /* Fridays open up to dealer's choice from here */
-var HOLIDAYS=['2026-11-26','2026-12-24','2026-12-25','2027-01-01'];
+var HOLIDAYS=['2026-12-24','2026-12-25','2027-01-01'];
 var OUT_GOAL=10, OUT_MIN=5, OUT_PER_DAY=10, APP_PER_DAY=1, APP_DAY_AIM=3;
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function parse(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
@@ -311,12 +338,12 @@ var TRACKS=[
   blurb:'AI-driven flavor-to-visual design system for packaging, heading toward a portfolio case study.',
   today:'Spend whatever time you have on this and nothing else. Leave a two-line "where I left off" note before you stop.',
   cadence:'Tuesday.',
-  how:['One theme day a week. Use whatever time the day gives you.','Close every session with a two-line "where I left off" note.','Closes: research started by Nov 30, research done and architecture sketched by Dec 31, visual system and semi-generator working by Jan 29. The case study itself comes after.']},
+  how:['One theme day a week. Use whatever time the day gives you.','Close every session with a two-line "where I left off" note.','Closes: research started by Dec 31, research done and architecture sketched by Jan 29, visual system and semi-generator working by Feb 26. The case study itself comes after.']},
  {key:'portfolio',name:'Portfolio edits',group:'main',type:'portfolio',
   blurb:'Shorten the case studies one at a time, and learn what people in your role are expected to know.',
   today:'Edit one case study, or read postings for your role and note what is expected and where your gaps are.',
   cadence:'Thursday.',
-  how:['One theme day a week. Split it between editing and research however the day feels.','Edit order: Ulama, Alternew, Her Health Club. Anything you cut goes into that project\'s deck vault folder.','Research: read real postings for your role, note what is expected and where your gaps are. Aim for 10 postings by Dec 11.','Nespresso joins the site once its case study is ready.']},
+  how:['One theme day a week. Split it between editing and research however the day feels.','Edit order: Ulama, Alternew, Her Health Club. Anything you cut goes into that project\'s deck vault folder.','Research: read real postings for your role, note what is expected and where your gaps are. Aim for 10 postings by Jan 15.','Nespresso joins the site once its case study is ready.']},
  {key:'deck',name:'Deck',group:'later',type:'deck',
   blurb:'A short interview deck built from the portfolio cuts. On hold until the portfolio edits are on the site.',
   today:'',cadence:'Paused. It joins the rotation once the portfolio changes are on the site.',
@@ -377,15 +404,15 @@ function weekResult(i){
 }
 
 /* month closes: last working day of each month. A close counts the week it lands in when that is Thu or Fri, otherwise the week before. */
-var CLOSES=['2026-11-30','2026-12-31','2027-01-29'], CLOSE_NAME=['Nov close','Dec close','Jan close'];
+var CLOSES=['2026-12-31','2027-01-29','2027-02-26'], CLOSE_NAME=['Dec close','Jan close','Feb close'];
 function closeThrough(ci){var d=parse(CLOSES[ci]);var w=weekOf(d);if(d.getDay()>=1&&d.getDay()<=3)w-=1;return Math.max(0,w);}
 function cumTarget(kind,through){var s=0;for(var i=0;i<=through;i++)s+=(kind==='o'?outBar(i):appBar(i));return s;}
 function cumActual(kind,through){var s=0;for(var i=0;i<=through;i++)s+=wsum(i,kind);return s;}
 
 /* deliverables. hard = month close (slips are logged). soft = checkpoint (move freely). auto = counted from your daily log. */
 var MILESTONES=[
- {id:'j_cp1',track:'job',date:'2026-12-04',title:'Reply check: replies counted by channel and by who you wrote to',detail:'Mark companies as Replied in the Pipeline below. If the first 50 or so messages got fewer than 3 replies, change one thing: channel, who, or the ask.'},
- {id:'j_cp2',track:'job',date:'2026-12-11',title:'Pinned for now: answer the 5 questions (North Star, Unfair Advantage, Target, Positioning, Playbook)',detail:'Move this freely. It also reworks the outreach message.'},
+ {id:'j_cp1',track:'job',date:'2026-12-14',title:'Reply check: replies counted by channel and by who you wrote to',detail:'Mark companies as Replied in the Pipeline. Count only messages sent from Dec 2. If the first 50 or so got fewer than 3 replies, change one thing: channel, who, or the ask.'},
+ {id:'j_cp2',track:'job',date:'2026-12-11',title:'Answer the 5 questions (North Star, Unfair Advantage, Target, Positioning, Playbook)',detail:'Move this freely. The answers set who you target and rework the outreach message.'},
  {id:'j_o1',track:'job',kind:'o',date:CLOSES[0],hard:1,auto:1,ci:0},
  {id:'j_a1',track:'job',kind:'a',date:CLOSES[0],hard:1,auto:1,ci:0},
  {id:'j_o2',track:'job',kind:'o',date:CLOSES[1],hard:1,auto:1,ci:1},
@@ -393,21 +420,21 @@ var MILESTONES=[
  {id:'j_o3',track:'job',kind:'o',date:CLOSES[2],hard:1,auto:1,ci:2},
  {id:'j_a3',track:'job',kind:'a',date:CLOSES[2],hard:1,auto:1,ci:2},
  {id:'n_c1',track:'nespresso',date:CLOSES[0],hard:1,title:'Research started: sources and dataset ideas listed'},
- {id:'n_cp1',track:'nespresso',date:'2026-12-11',title:'Architecture sketch shown to one real person'},
+ {id:'n_cp1',track:'nespresso',date:'2027-01-15',title:'Architecture sketch shown to one real person'},
  {id:'n_c2',track:'nespresso',date:CLOSES[1],hard:1,title:'Research and dataset done, system architecture sketched'},
  {id:'n_c3',track:'nespresso',date:CLOSES[2],hard:1,title:'Visual system and semi-generator working, first AI-proposed output shown'},
  {id:'p_c1',track:'portfolio',date:CLOSES[0],hard:1,title:'Ulama: cuts chosen and moved to the deck vault folder, 3 role postings read',detail:'For each posting, note what is expected and where your gaps are.'},
- {id:'p_cp1',track:'portfolio',date:'2026-12-11',title:'Role expectations list: 10 postings read, what is expected and where your gaps are'},
+ {id:'p_cp1',track:'portfolio',date:'2027-01-15',title:'Role expectations list: 10 postings read, what is expected and where your gaps are'},
  {id:'p_c2',track:'portfolio',date:CLOSES[1],hard:1,title:'Ulama and Alternew shortened on the site, role expectations list done'},
  {id:'p_c3',track:'portfolio',date:CLOSES[2],hard:1,title:'All three case studies shortened (Her Health Club last), deck vault folders filled'},
- {id:'d_cp1',track:'deck',date:'2027-01-15',title:'Deck restarts once the portfolio edits are on the site: first storytelling research sitting'},
+ {id:'d_cp1',track:'deck',date:'2027-02-26',title:'Deck restarts once the portfolio edits are on the site: first storytelling research sitting'},
  {id:'k_cp1',track:'posts',date:'2026-12-18',title:'Post idea bank: 10 ideas, each tagged interaction or physical',detail:'About 7 interaction and 3 physical. Keep them in the Notebook on this page.'},
  {id:'s_cp1',track:'lab',date:'2026-12-18',title:'Pick 1 or 2 skills to focus on, and what "better" looks like for each'}
 ];
 var MBY={};MILESTONES.forEach(function(m){MBY[m.id]=m;});
 function mTitle(m){
   if(S.scope[m.id])return S.scope[m.id];
-  if(m.auto){var verb=m.kind==='o'?'messages sent':'applications submitted';return cumTarget(m.kind,closeThrough(m.ci))+' '+verb+' since Nov 24';}
+  if(m.auto){var verb=m.kind==='o'?'messages sent':'applications submitted';return cumTarget(m.kind,closeThrough(m.ci))+' '+verb+' since '+md(LAUNCH);}
   return m.title;
 }
 function curDate(m){return S.moved[m.id]||m.date;}
@@ -417,8 +444,20 @@ function isDropped(m){return !!S.dropped[m.id];}
 /* ---------- state ---------- */
 var LS='term-binder-v1';
 var S=blank();
-function blank(){return {done:{},left:{},notes:{},links:{},extra:{},pipeline:[],apps:{},swaps:{},log:{},mode:{},slips:[],moved:{},dropped:{},scope:{},days:{},wk:{}};}
-function norm(o){var b=blank();if(!o||typeof o!=='object')return b;Object.keys(b).forEach(function(k){if(o[k]!=null)b[k]=o[k];});if(!Array.isArray(b.pipeline))b.pipeline=[];if(!Array.isArray(b.slips))b.slips=[];return b;}
+function blank(){return {epoch:EPOCH,archive:[],done:{},left:{},notes:{},links:{},extra:{},pipeline:[],apps:{},swaps:{},log:{},mode:{},slips:[],moved:{},dropped:{},scope:{},days:{},wk:{}};}
+function norm(o){
+  var b=blank();if(!o||typeof o!=='object')return b;
+  Object.keys(b).forEach(function(k){if(o[k]!=null)b[k]=o[k];});
+  if(!Array.isArray(b.pipeline))b.pipeline=[];if(!Array.isArray(b.slips))b.slips=[];if(!Array.isArray(b.archive))b.archive=[];
+  if(o.epoch!==EPOCH){
+    /* a new plan period: keep the old counts in an archive, clear them, keep notes, links, pipeline and tasks */
+    var old={done:b.done,days:b.days,wk:b.wk,slips:b.slips,moved:b.moved,dropped:b.dropped,scope:b.scope};
+    var had=Object.keys(old.days||{}).length||Object.keys(old.wk||{}).length||(old.slips||[]).length||Object.keys(old.moved||{}).length||Object.keys(old.dropped||{}).length||Object.keys(old.scope||{}).length||Object.keys(old.done||{}).some(function(k){return old.done[k];});
+    if(had)b.archive=b.archive.concat([{epoch:o.epoch||'nov-2026',data:old}]);
+    b.done={};b.days={};b.wk={};b.slips=[];b.moved={};b.dropped={};b.scope={};
+  }
+  b.epoch=EPOCH;return b;
+}
 var mode='local',db=null,ref=null,saving=false,dirty=false,timer=null;
 function setSaved(msg){var el=document.getElementById('saved');if(el)el.textContent=msg;}
 function loadLocal(){try{var r=localStorage.getItem(LS);if(r)S=norm(JSON.parse(r));}catch(e){}}
@@ -524,6 +563,16 @@ function nextClose(){
   var items=closeItems(ci),done=items.filter(function(m){return isDone(m);}).length;
   return {i:ci,total:items.length,done:done};
 }
+
+/* ---------- folds ---------- */
+var FK=LS+'-fold',FOLD={};
+try{FOLD=JSON.parse(localStorage.getItem(FK)||'{}')||{};}catch(e){FOLD={};}
+function foldOpen(k,def){return FOLD[k]===undefined?!!def:!!FOLD[k];}
+function fold(k,title,sum,body,def){
+  var o=foldOpen(k,def);
+  return '<section class="fold'+(o?' open':'')+'"><button type="button" class="foldhead" data-a="fold" data-k="'+k+'" aria-expanded="'+(o?'true':'false')+'" aria-controls="fb-'+k+'"><span class="ft"><h3>'+title+'</h3>'+(sum?'<span class="fs">'+sum+'</span>':'')+'</span><span class="chev" aria-hidden="true"></span></button><div class="foldbody" id="fb-'+k+'">'+body+'</div></section>';
+}
+function ul(a){return '<ul class="ul">'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';}
 
 /* ---------- today ---------- */
 var route='today', curDay=null;
@@ -641,46 +690,48 @@ function viewToday(){
 
 /* ---------- closes ---------- */
 function viewCloses(){
-  var html='<div class="stack"><div><span class="label">The contract</span><h2>Month closes</h2><p class="muted" style="max-width:62ch;margin-top:6px">Each close is the last working day of the month, with a small set of deliverables for the main three. A close can move once with a logged reason. The second move means cutting scope. After that it is dropped or handed off.</p></div>';
+  var nc=nextClose().i;
+  var html='<div class="stack"><div><span class="label">The contract</span><h2>Month closes</h2><p class="muted" style="margin-top:6px;max-width:56ch">The last working day of each month. A close can move once, then you cut scope.</p></div>';
   CLOSES.forEach(function(c,ci){
     var items=closeItems(ci),done=items.filter(function(m){return isDone(m);}).length,d=daysTo(parse(c));
-    html+='<div class="panel"><div class="grouph"><h3>'+CLOSE_NAME[ci]+', '+dlong(parse(c))+'</h3><span class="label">'+done+' of '+items.length+' delivered, '+(d<0?Math.abs(d)+' days ago':d===0?'today':'in '+d+' days')+'</span></div>';
-    html+='<div class="muted" style="font-size:13px;margin-bottom:4px">Automatic rows count the weeks through '+md(weekStart(closeThrough(ci)))+' to '+md(addDays(weekStart(closeThrough(ci)),6))+'.</div>';
-    html+='<div class="list">'+items.map(function(m){return dRow(m,{showTrack:1});}).join('')+'</div></div>';
+    var sum=done+' of '+items.length+' delivered, '+(d<0?Math.abs(d)+' days ago':d===0?'today':'in '+d+' days');
+    var body='<div class="muted" style="font-size:13px;margin-bottom:4px">Message and application counts come from your daily log through the week of '+md(weekStart(closeThrough(ci)))+'.</div><div class="list">'+items.map(function(m){return dRow(m,{showTrack:1});}).join('')+'</div>';
+    html+=fold('close'+ci,esc(CLOSE_NAME[ci])+', '+esc(dlong(parse(c))),esc(sum),body,ci===nc);
   });
-  html+='<div class="panel"><span class="label">Slip log</span>';
-  if(!S.slips.length)html+='<div class="empty">No slips yet. A clean log is the goal.</div>';
-  else html+='<div class="list">'+S.slips.slice().reverse().map(function(s){var m=MBY[s.id];if(!m)return '';return '<div class="item t-'+TBY[m.track].type+'"><span class="ph"></span><div><div class="t">'+chip(m.track)+'<br>'+(s.drop?'Dropped: ':'')+esc(s.title||mTitle(m))+'</div><div class="d">'+(s.drop?'':'Moved '+md(parse(s.from))+' to '+md(parse(s.to))+'. ')+'Reason: '+esc(s.why)+(s.scope?' New scope: '+esc(s.scope)+'.':'')+'</div></div><div class="when">'+esc(s.at)+'</div></div>';}).join('')+'</div>';
-  html+='</div></div>';
+  var sb;
+  if(!S.slips.length)sb='<div class="empty">No slips yet. A clean log is the goal.</div>';
+  else sb='<div class="list">'+S.slips.slice().reverse().map(function(s){var m=MBY[s.id];if(!m)return '';return '<div class="item t-'+TBY[m.track].type+'"><span class="ph"></span><div><div class="t">'+chip(m.track)+'<br>'+(s.drop?'Dropped: ':'')+esc(s.title||mTitle(m))+'</div><div class="d">'+(s.drop?'':'Moved '+md(parse(s.from))+' to '+md(parse(s.to))+'. ')+'Reason: '+esc(s.why)+(s.scope?' New scope: '+esc(s.scope)+'.':'')+'</div></div><div class="when">'+esc(s.at)+'</div></div>';}).join('')+'</div>';
+  html+=fold('sliplog','Slip log',S.slips.length?S.slips.length+' logged':'Clean so far',sb,S.slips.length>0);
+  html+='</div>';
   return html;
 }
 
 /* ---------- the week ---------- */
 function viewWeek(){
-  var days=[['Mon','job'],['Tue','nespresso'],['Wed','job'],['Thu','portfolio'],['Fri','choice']];
-  var html='<div class="panel"><span class="label">The shape of a week</span><h2>One theme a day, no clock times</h2><p class="muted" style="margin:8px 0 12px;max-width:64ch">Spend whatever time the day gives you on that day\'s theme and nothing else. If a day gets eaten, nothing needs moving. Time is not tracked, only the counts and the closes.</p><div class="weekgrid">';
+  var days=[['Mon','job','Outreach, then applications'],['Tue','nespresso','Research, dataset, system'],['Wed','job','Outreach, then applications'],['Thu','portfolio','Case study edits, role research'],['Fri','choice',"Pay back lost days first. From "+md(DEALER_FROM)+", then your pick."]];
+  var html='<div class="stack"><div class="panel"><span class="label">The shape of a week</span><h2>One theme a day</h2><p class="muted" style="margin:6px 0 14px">No clock times. If a day gets eaten, nothing moves.</p><div class="weekgrid">';
   days.forEach(function(x){
     var th=x[1],tr=th==='choice'?null:TBY[th];
-    html+='<section class="day"><div class="dh"><span class="dow">'+x[0]+'</span></div><div class="items"><div class="blk tint t-'+(tr?tr.type:'plan')+'"><strong><span class="sw"></span>'+(tr?esc(tr.name):"Dealer's choice")+'</strong><small>'+(tr?esc(tr.today||tr.blurb):'Owed days first. From '+md(DEALER_FROM)+', anything you like, including Skills lab, Creative exercise, Publication and New product.')+'</small></div></div></section>';
+    html+='<section class="day"><div class="dh"><span class="dow">'+x[0]+'</span></div><div class="items"><div class="blk tint t-'+(tr?tr.type:'plan')+'"><strong><span class="sw"></span>'+(tr?esc(tr.name):"Dealer\'s choice")+'</strong><small>'+esc(x[2])+'</small></div></div></section>';
   });
   html+='</div></div>';
-  html+='<div class="cols"><div class="panel"><span class="label">Every working day</span><h3 style="margin-bottom:10px">The tiny minimum</h3><ul class="ul"><li><b>After breakfast:</b> send 5 outreach messages. That is the start, and it gets your brain into work mode.</li><li>Send the other 5 any time later. The week is built on 10 a day, and 5 is what keeps the streak going on a rough day.</li><li><b>3pm:</b> check-in to touch base and replan.</li><li>Then the day\'s theme, with whatever time and energy you have.</li></ul></div>';
-  html+='<div class="panel"><span class="label">When a day gets eaten</span><h3 style="margin-bottom:10px">Nothing moves</h3><ul class="ul"><li>Do the 5 messages if you can, even at night.</li><li>The theme simply did not happen. Friday pays back what was lost.</li><li>The week asks for 50 messages, 5 applications and a focus day for each theme, so one lost day does not break it.</li></ul></div>';
-  html+='<div class="panel"><span class="label">Outside work</span><h3 style="margin-bottom:10px">Protected, not scored</h3><ul class="ul"><li><b>Painting</b> once a week, any day.</li><li><b>Artist\'s Way</b> at least once a week for the reading and exercises, any day.</li><li>Weekends are rest days. Nothing is owed.</li></ul></div></div>';
-  html+='<div class="panel"><span class="label">Hours</span><p class="muted" style="max-width:64ch">Your 20 to 25 hours is a ceiling, not a schedule. Roughly: an hour of outreach each working day, plus a theme day of 3 to 5 hours on whatever energy allows. The count of messages, applications and focus days is what the week measures.</p></div>';
+  html+=fold('w_every','Every working day','5 messages after breakfast, 3pm check-in',ul(['<b>After breakfast:</b> send 5 outreach messages. It gets your brain into work mode.','Send the other 5 any time later. The week is built on 10 a day, and 5 keeps the streak going on a rough day.','<b>3pm:</b> check-in to touch base and replan.','Then the day\'s theme, with whatever time and energy you have.']),false);
+  html+=fold('w_eaten','When a day gets eaten','Nothing moves, Friday pays it back',ul(['Do the 5 messages if you can, even at night.','The theme simply did not happen. Friday pays back what was lost.','The week asks for 50 messages, 5 applications and a focus day for each theme, so one lost day does not break it.']),false);
+  html+=fold('w_outside','Outside work','Painting and Artist\'s Way, not scored',ul(['<b>Painting</b> once a week, any day.','<b>Artist\'s Way</b> at least once a week for the reading and exercises, any day.','Weekends are rest days. Nothing is owed.']),false);
+  html+=fold('w_hours','Hours','20 to 25 is a ceiling, not a schedule','<p class="muted" style="max-width:62ch">Roughly an hour of outreach each working day, plus a theme day of 3 to 5 hours on whatever energy allows. The week is measured by counts: messages, applications and focus days.</p>',false);
+  html+='</div>';
   return html;
 }
 
 function viewRules(){
-  var html='<div class="panel"><span class="label">How the plan works</span><h2>Days have themes, months are the contract</h2><div class="steps" style="margin-top:14px">'+
-   '<div><h3>Days have themes</h3><p>Monday and Wednesday Job search, Tuesday Nespresso, Thursday Portfolio, Friday catch-up or dealer\'s choice. No clock times, nothing to move.</p></div>'+
-   '<div><h3>A tiny daily minimum</h3><p>5 outreach messages right after breakfast keeps momentum, even on a bad day. The rest of the 10 can come any time.</p></div>'+
-   '<div><h3>Months are the contract</h3><p>The last working day of each month has a small set of deliverables. Slips are allowed once, and visible.</p></div></div></div>';
-  html+='<div class="cols"><div class="panel"><span class="label">The week\'s bar</span><h3 style="margin-bottom:10px">Counts, not hours</h3><ul class="ul"><li>Outreach: about 10 a working day, so 50 in a full week.</li><li>Applications: about 1 a working day, so 5 in a full week. Hard cap of 15.</li><li>Focus days: Monday to Thursday each get done, and a Friday catch-up counts too.</li><li>Holiday weeks scale down on their own.</li></ul></div>';
-  html+='<div class="panel"><span class="label">Friday</span><h3 style="margin-bottom:10px">Catch up first, then choose</h3><ul class="ul"><li>Until '+md(DEALER_FROM)+', Friday is catch-up for a lost day or a push on the main three.</li><li>After that, if nothing is owed, pick anything: the main three or Skills lab, Creative exercise, Publication, New product.</li><li>One pick per Friday keeps it focused.</li></ul></div>';
-  html+='<div class="panel"><span class="label">Slips</span><h3 style="margin-bottom:10px">Move once, then cut scope</h3><ul class="ul"><li>A close can move once with a reason, up to 21 days.</li><li>The second move needs a smaller version of the deliverable.</li><li>After that, drop it or hand it off.</li><li>Checkpoints are soft and move freely.</li></ul></div></div>';
-  html+='<div class="cols"><div class="panel"><span class="label">Fixed edges</span><ul class="ul"><li>Outreach before applying. Never Easy Apply, always the company site.</li><li>Application cap is 15 a week. Outreach cap is 10 new people a day.</li><li>Weekends are rest days.</li><li>A 3pm check-in every day to touch base and replan. It is on your calendar with a reminder.</li></ul></div>';
-  html+='<div class="panel"><span class="label">Paused on purpose</span><p class="muted">Deck waits for the portfolio edits. New product, Publication, Creative exercise and Skills lab are Friday options with no closes. Rewards, locks and streak penalties are left out. Add them after two or three weeks of data if the slip log alone is not enough.</p></div></div>';
+  var four=[['One theme a day','Mon and Wed job search, Tue Nespresso, Thu portfolio.'],['5 messages after breakfast','Aim for 10. Five keeps the day alive.'],['Friday pays back first','Lost days come back on Friday, then you choose.'],['Months are the contract','Move a close once, then cut scope.']];
+  var html='<div class="stack"><div class="panel"><span class="label">The plan in four lines</span><div class="rule4">'+four.map(function(r,i){return '<div><span class="n">'+(i+1)+'</span><div><div class="rt">'+r[0]+'</div><div class="rs">'+r[1]+'</div></div></div>';}).join('')+'</div></div>';
+  html+=fold('r_bar','The week\'s bar','50 messages, 5 applications, a focus day each theme',ul(['Outreach: about 10 a working day, so 50 in a full week.','Applications: about 1 a working day, so 5 in a full week.','Focus days: each Monday to Thursday theme gets done. Holiday weeks scale down on their own.']),false);
+  html+=fold('r_fri','Friday','Catch up first, then choose',ul(['Until '+md(DEALER_FROM)+', Friday is catch-up for a lost day or a push on the main three.','After that, if nothing is owed, pick anything, including Skills lab, Creative exercise, Publication and New product.','One pick per Friday keeps it focused.']),false);
+  html+=fold('r_slip','Slips','Move once, then cut scope',ul(['A close moves once, with a reason, up to 21 days.','The second move needs a smaller version of the deliverable.','After that, drop it or hand it off. Checkpoints are soft and move freely.']),false);
+  html+=fold('r_edges','Fixed edges','Outreach first, never Easy Apply, caps',ul(['Outreach comes before applying, and you apply 2 or more days later. Never Easy Apply, always the company site.','Caps: 15 applications a week and 10 new people a day.','Weekends are rest days. The 3pm check-in is every day.']),false);
+  html+=fold('r_paused','Paused on purpose','Deck waits, no rewards or locks',ul(['Deck waits for the portfolio edits.','The Friday options have no closes.','No rewards, locks or streak penalties. Add them after a few weeks of data if the slip log is not enough.']),false);
+  html+='</div>';
   return html;
 }
 
@@ -694,10 +745,13 @@ function viewTrack(key){
   var left=S.left[key]||{text:'',at:''},links=S.links[key]||[];
   var html='<div class="pagehead tint t-'+t.type+'"><span class="label" style="color:inherit">'+esc(GROUPS.filter(function(g){return g.k===t.group;})[0].n)+'</span><h1>'+esc(t.name)+'</h1><p>'+esc(t.blurb)+'</p></div>';
   html+='<div class="cols t-'+t.type+'"><div class="stack">';
-  html+='<div class="panel"><span class="label">Cadence</span><ul class="ul"><li>'+esc(t.cadence)+'</li></ul><span class="label" style="display:block;margin:16px 0 8px">How it runs</span><ul class="ul">'+t.how.map(function(w){return '<li>'+esc(w)+'</li>';}).join('')+'</ul></div>';
-  html+='<div class="panel"><span class="label">Deliverables</span><div class="list">'+(items.length?items.map(function(m){return dRow(m);}).join(''):'<div class="empty">No dated deliverables. Add a task below if you want one.</div>')+'</div>';
+  html+=fold('how_'+key,'How it runs',esc(t.cadence),ul(t.how.map(function(w){return esc(w);})),false);
+  var live=items.filter(function(m){return !isDone(m)&&!isDropped(m);}),nextUp=live.slice(0,3),laterM=live.slice(3),finM=items.filter(function(m){return isDone(m)||isDropped(m);});
+  html+='<div class="panel"><span class="label">Next up</span><div class="list">'+(nextUp.length?nextUp.map(function(m){return dRow(m);}).join(''):'<div class="empty">Nothing coming up. Add a task below if you want one.</div>')+'</div>';
   if(extra.length)html+='<div class="list" style="margin-top:6px">'+extra.map(function(x){return '<div class="item'+(x.done?' done':'')+'"><input type="checkbox" data-a="xtoggle" data-p="'+key+'" data-id="'+x.id+'"'+(x.done?' checked':'')+' aria-label="Mark done"><div><div class="t">'+esc(x.title)+'</div></div><div class="when">'+(x.date?md(parse(x.date)):'')+'</div></div>';}).join('')+'</div>';
   html+='<form class="form" data-form="task" data-p="'+key+'" style="margin-top:12px"><input type="text" name="t" placeholder="Add a task" aria-label="Task" required><input type="date" name="d" aria-label="Due date"><button class="btn" type="submit">Add</button></form></div>';
+  if(laterM.length)html+=fold('later_'+key,'Later',laterM.length+' more coming','<div class="list">'+laterM.map(function(m){return dRow(m);}).join('')+'</div>',false);
+  if(finM.length)html+=fold('done_'+key,'Done',finM.length+' finished','<div class="list">'+finM.map(function(m){return dRow(m);}).join('')+'</div>',false);
   html+='<div class="panel"><span class="label">Week by week</span><div class="pace">';
   for(var i=0;i<WEEKS;i++){
     var cls=(i===weekOf(today())?'on ':''),val='',sub='';
@@ -727,22 +781,27 @@ function viewBackup(){
 
 /* ---------- routing and shell ---------- */
 var ROUTES=[{k:'today',n:'Today',g:'Plan'},{k:'closes',n:'Closes',g:'Plan'},{k:'week',n:'The week',g:'Plan'},{k:'rules',n:'Rules',g:'Plan'},{k:'backup',n:'Backup',g:'Plan'}];
-GROUPS.forEach(function(g){TRACKS.filter(function(t){return t.group===g.k;}).forEach(function(t){ROUTES.push({k:t.key,n:t.name,g:g.n,type:t.type});});});
+GROUPS.forEach(function(g){TRACKS.filter(function(t){return t.group===g.k;}).forEach(function(t){ROUTES.push({k:t.key,n:t.name,g:g.n,gk:g.k,type:t.type});});});
 function readHash(){var h=(location.hash||'').replace('#','');if(!h){try{h=localStorage.getItem(LS+'-route')||'';}catch(e){}}if(h==='board')h='today';if(h==='calendar')h='week';return ROUTES.some(function(r){return r.k===h;})?h:'today';}
 function renderTabs(){
   var open={};MILESTONES.forEach(function(m){if(m.hard&&!isDone(m)&&!isDropped(m)&&parse(curDate(m))<=parse(CLOSES[nextClose().i]))open[m.track]=(open[m.track]||0)+1;});
-  var html='',g='';
+  var html='',g='',moreSeen=false;
+  var cur=ROUTES.filter(function(r){return r.k===route;})[0];
+  var inMore=!!(cur&&cur.gk&&cur.gk!=='main');
+  var moreOpen=foldOpen('navmore',false)||inMore;
   ROUTES.forEach(function(r){
-    if(r.g!==g){g=r.g;html+='<span class="label grp">'+esc(g)+'</span>';}
-    html+='<a href="#'+r.k+'" class="'+(r.type?'t-'+r.type+' ':'')+(r.k===route?'on':'')+'"'+(r.k===route?' aria-current="page"':'')+'>'+(r.type?'<span class="sw"></span>':'')+esc(r.n)+(r.type&&open[r.k]?'<span class="cnt">'+open[r.k]+'</span>':'')+'</a>';
+    var more=r.gk&&r.gk!=='main';
+    if(more&&!moreSeen){moreSeen=true;html+='<button type="button" class="label grp navmore" data-a="fold" data-k="navmore" aria-expanded="'+(moreOpen?'true':'false')+'">More<span class="chev" aria-hidden="true"></span></button>';}
+    if(r.g!==g){g=r.g;if(!more)html+='<span class="label grp">'+esc(g)+'</span>';}
+    html+='<a href="#'+r.k+'" class="'+(more?'morelink ':'')+(r.type?'t-'+r.type+' ':'')+(r.k===route?'on':'')+'"'+(r.k===route?' aria-current="page"':'')+'>'+(r.type?'<span class="sw"></span>':'')+esc(r.n)+(r.type&&open[r.k]?'<span class="cnt">'+open[r.k]+'</span>':'')+'</a>';
   });
-  document.getElementById('tabs').innerHTML=html;
+  var el=document.getElementById('tabs');el.innerHTML=html;el.classList.toggle('moreopen',moreOpen);
 }
 function renderPulse(){
   var t=today(),el=document.getElementById('whereami'),txt;
   var nc=nextClose(),cd=daysTo(parse(CLOSES[nc.i]));
   if(t<LAUNCH){txt='The plan starts '+dlong(LAUNCH)+'.';}
-  else if(t>addDays(weekStart(WEEKS-1),6)){txt='The plan ended Sunday, Jan 31.';}
+  else if(t>addDays(weekStart(WEEKS-1),6)){txt='The plan ended Sunday, '+md(addDays(weekStart(WEEKS-1),6))+'.';}
   else{var th=themeOf(t),fk=focusKey(t);txt='Week '+(weekOf(t)+1)+' of '+WEEKS+'. Today is '+dlong(t)+(th?(th==='choice'?(fk?'. Focus: '+fname(fk):(t>=DEALER_FROM?". Dealer's choice":'. Catch-up day')):'. Focus: '+fname(th)):'. Rest day')+'. '+CLOSE_NAME[nc.i]+(cd>=0?' in '+cd+' day'+(cd===1?'':'s'):'')+'.';}
   el.textContent=txt;
 }
@@ -765,7 +824,8 @@ function dayObj(d){var k=iso(d);return S.days[k]=S.days[k]||{};}
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-a]');if(!el)return;var a=el.dataset.a;
   if(a==='toggle'||a==='wkflag')return;
-  if(a==='day'){curDay=parse(el.dataset.d);slipOpen=null;render();}
+  if(a==='fold'){var fk=el.dataset.k;FOLD[fk]=!(el.getAttribute('aria-expanded')==='true');try{localStorage.setItem(FK,JSON.stringify(FOLD));}catch(err){}render();var nb=document.querySelector('[data-a="fold"][data-k="'+fk+'"]');if(nb)nb.focus({preventScroll:true});}
+  else if(a==='day'){curDay=parse(el.dataset.d);slipOpen=null;render();}
   else if(a==='wk'){curDay=addDays(dayNow(),7*(+el.dataset.dir));slipOpen=null;render();}
   else if(a==='bump'){var o=dayObj(dayNow()),k=el.dataset.k,cap=k==='o'?100:15;o[k]=Math.max(0,Math.min(cap,(o[k]||0)+(+el.dataset.dir)));touch();render();}
   else if(a==='focus'){var o2=dayObj(dayNow());o2.d=o2.d?0:1;touch();render();}
